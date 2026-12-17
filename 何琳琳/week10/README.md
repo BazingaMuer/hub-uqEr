@@ -22,6 +22,18 @@
 没有改动的：`harness/react.py` 的循环本体、`common/`、`knowledge/`、`eval/`、`service/`、
 课堂原 `README.md`。**循环逻辑与工具接入方式无关**，这条课上结论在本作业里被复用了一次。
 
+### 1.1 仓库里没有的文件（有意排除，非遗漏）
+
+| 目录 | 文件数 | 体积 | 原因 |
+|---|---|---|---|
+| `code/data/cetc/` | 41 | 221.9 MB | 课堂随包数据（15 份年报 PDF + 预建 Qwen3 索引 + chunks + 图谱），属课程资料而非本作业产出；且 `index_qwen3/faiss.bin` 43.0 MB、`bm25.pkl` 26.4 MB，均超过 GitHub 网页上传的单文件 25 MB 上限，无法用网页方式上传 |
+| `code/__pycache__/` | 18 | — | Python 自动生成的字节码，由 `.gitignore` 排除 |
+
+账目：课堂原包 117 个文件（76 代码 + 41 数据）→ 本仓库 80 个文件（76 代码 + 4 新增）。
+代码部分逐文件对照原包**无缺失**，新增的 4 个是 `tools/web_search.py`、`tools/fetch_page.py`
+与两条轨迹 JSON。复现前需从课堂交付包取得或重建 `code/data/cetc/`；缺少它时 `query_graph`
+会报找不到图谱文件，而 `web_search` / `fetch_page` 不依赖它，可单独使用。
+
 ------
 
 ## 二、工具设计
@@ -154,7 +166,8 @@
 ## 七、复现命令
 
 ```powershell
-cd D:\NLPEIGHT\homework\week10\code
+cd <克隆下来的仓库>/week10/code
+# 前置：把课堂交付包的 code/data/cetc/ 放到这里（本仓库未含 221.9 MB 数据）
 $env:PYTHONIOENCODING = "utf-8"
 
 # 工具单测
